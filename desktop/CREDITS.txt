@@ -1,0 +1,10 @@
+本桌宠使用 dsh-pet 0.4.14 的 115 个原版动画，保留原始 WebM 文件。
+项目作者  PC2005-cloud
+https://github.com/PC2005-cloud/dsh-pet
+
+角色原型「溟月」来自 B 站上善无形，女仆鲸鱼娘由 ZipZipPipe 设计。
+素材仅供非商业使用，公开二创须保留署名并以相同方式共享。
+CC BY-NC-SA 4.0   https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+项目代码许可见 dsh-pet-LICENSE.txt。
+独立播放器 FFmpeg 7.1 的来源及许可见 FFmpeg-NOTICE.txt 和 COPYING-FFmpeg.txt。

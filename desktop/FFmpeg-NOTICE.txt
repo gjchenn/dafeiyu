@@ -1,0 +1,14 @@
+This desktop companion launches a separate, unmodified FFmpeg executable for
+decoding local animations. FFmpeg 7.1 essentials_build-www.gyan.dev
+Copyright (c) 2000-2024 the FFmpeg developers.
+GNU General Public License version 3 or later. See COPYING-FFmpeg.txt.
+There is no warranty, including any implied warranty of merchantability or
+fitness for a particular purpose.
+
+Binary origin: imageio-ffmpeg 0.6.0, win_amd64 wheel
+https://pypi.org/project/imageio-ffmpeg/0.6.0/#files
+Binary entry: imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe
+SHA256: 2CE797A0F88D7F067180338FB227F7B1928EA727BD9A4D7A1D022F7C52AF71A3
+FFmpeg source: https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz
+Windows build provider: https://www.gyan.dev/ffmpeg/builds/
+Run ffmpeg.exe -buildconf for the full build configuration.
