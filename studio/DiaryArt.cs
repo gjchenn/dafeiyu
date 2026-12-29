@@ -20,7 +20,7 @@ internal sealed class DiaryArt {
         public string action="",style="",size="",prompt="",file="",version="";
         public bool auto=false,wall=false;
     }
-    class Result {public Picture[] data {get;set;}}
+    class Result {public Picture[] data {get;set;} public object usage {get;set;}}
     class Picture {public string b64_json {get;set;}}
     class ErrorReply {public ErrorCode error {get;set;}}
     class ErrorCode {public string code {get;set;} public string type {get;set;}}
@@ -32,7 +32,9 @@ internal sealed class DiaryArt {
     }){Timeout=TimeSpan.FromSeconds(210),MaxResponseContentBufferSize=24*1024*1024};
     internal DiaryArt(string root,bool local){this.root=root;this.local=local;}
     internal static DiaryArt ForDesktop(bool local){
-#if STUDIO_TEST
+#if USAGE_CHECKS
+        return new DiaryArt(Data.Home,local);
+#elif STUDIO_TEST
         return new DiaryArt(StudioFiles.TestHome,local);
 #else
         return new DiaryArt(StudioFiles.Root,local);
@@ -195,7 +197,8 @@ internal sealed class DiaryArt {
                     if(!response.IsSuccessStatusCode)throw new Failure(Problem((int)response.StatusCode,await response.Content.ReadAsStringAsync().ConfigureAwait(false)));
                     Result result;
                     try{result=json.Deserialize<Result>(await response.Content.ReadAsStringAsync().ConfigureAwait(false));}
-                    catch{throw new Failure("绘画服务未返回有效的图片 JSON。");}
+                    catch{TokenUsage.Record(true,null);throw new Failure("绘画服务未返回有效的图片 JSON。");}
+                    TokenUsage.Record(true,result==null?null:result.usage);
                     token.ThrowIfCancellationRequested();
                     var pic=result!=null&&result.data!=null?result.data.FirstOrDefault():null;
                     return SavePng(memory,input.file,pic==null?null:pic.b64_json);

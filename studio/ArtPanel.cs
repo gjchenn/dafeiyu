@@ -14,6 +14,72 @@ internal sealed partial class Settings {
     readonly CheckBox clearArt=new CheckBox{Content="清除已保存的绘画密钥，同时关闭自动配图",Margin=M(0,17)};
     DiaryArt artwork;
     DiaryArt.Settings artOriginal;
+    readonly TextBlock[,] usageValues=new TextBlock[2,4];
+    readonly TextBlock usageNote=T("",12,Muted);
+    readonly System.Windows.Threading.DispatcherTimer usageClock=new System.Windows.Threading.DispatcherTimer{
+        Interval=TimeSpan.FromSeconds(2)
+    };
+
+    Border UsagePanel(){
+        var grid=new Grid();
+        foreach(double weight in new[]{1.15,1.15,1.15,1.35,.9})
+            grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(weight,GridUnitType.Star)});
+        string[] headers={"Token 用量","输入","输出","合计","调用次数"};
+        for(int r=0;r<3;r++){
+            grid.RowDefinitions.Add(new RowDefinition{Height=new GridLength(r==0?21:24)});
+            for(int col=0;col<headers.Length;col++){
+                var cell=T(r==0?headers[col]:col==0?(r==1?"今日":"累计"):"",r==0?12.5:14,
+                    r==0?Muted:col==3?Blue:Ink,col==3||col==0);
+                if(col!=0)cell.TextAlignment=TextAlignment.Right;
+                if(r>0 && col>0)usageValues[r-1,col-1]=cell;
+                Grid.SetRow(cell,r);Grid.SetColumn(cell,col);grid.Children.Add(cell);
+            }
+        }
+        var stack=new StackPanel();
+        stack.Children.Add(grid);usageNote.Margin=M(0,5);usageNote.TextWrapping=TextWrapping.Wrap;
+        stack.Children.Add(usageNote);
+        var card=new Border{Background=C("#F3F8FF"),BorderBrush=C("#DFEAF9"),BorderThickness=M(1,1,1,1),
+            CornerRadius=new CornerRadius(12),Padding=M(15,9,15,9),Margin=M(0,12,0,1),Child=stack};
+        usageClock.Tick+=delegate{RefreshUsage();};
+        card.IsVisibleChanged+=delegate{
+            if(card.IsVisible){RefreshUsage();usageClock.Start();}
+            else usageClock.Stop();
+        };
+        Closed+=delegate{usageClock.Stop();};
+        return card;
+    }
+    static string UsageNumber(long count,long reports,long calls){
+        if(calls!=0 && reports==0)return "—";
+        return count.ToString("N0")+(reports<calls?"*":"");
+    }
+    void RefreshUsage(){
+        bool art=artSection.Visibility==Visibility.Visible;
+        var usage=TokenUsage.Read(art);
+        var all=usage.All;
+        int row=0;
+        foreach(var stats in new[]{usage.Today,all}){
+            string[] numbers={UsageNumber(stats.Input,stats.InputReports,stats.Calls),
+                UsageNumber(stats.Output,stats.OutputReports,stats.Calls),
+                UsageNumber(stats.Total,stats.TotalReports,stats.Calls),stats.Calls.ToString("N0")};
+            for(int col=0;col<numbers.Length;col++){
+                var cell=usageValues[row,col];
+                if(cell.Text!=numbers[col]){cell.Text=numbers[col];cell.ToolTip=numbers[col];}
+            }
+            row++;
+        }
+        string scope=art?"本机绘画接口":"本机全部聊天接口";
+        string note=scope+" · 按本地日期统计"+(art?"，含自动配图和手动作画":"，含测试连接");
+        if(all.TotalReports<all.Calls || all.InputReports<all.Calls || all.OutputReports<all.Calls){
+            long missing=all.Calls-all.TotalReports;
+            note=scope+" · "+(missing>0?missing.ToString("N0")+" 次未返回完整用量":"部分调用仅返回总量")+"。— 未提供，* 仅含已上报部分";
+        }
+        if(usage.Warning!="")note=usage.Warning;
+        if(usageNote.Text!=note){
+            usageNote.Text=note;usageNote.Foreground=C(usage.Warning==""?Muted:"#AB4920");
+            usageNote.ToolTip=(art?"仅统计实际请求生图接口的调用。":"包含聊天、碎碎念、日记、抖音助手和测试连接。")+
+                "只记录收到成功响应的调用，不含获取模型、本地台词或历史估算。";
+        }
+    }
 
     StackPanel BuildApiSections(){
         var p=pages[3];
@@ -21,8 +87,8 @@ internal sealed partial class Settings {
         chatTab.Click+=delegate{Go(3);};
         artTab.Click+=delegate{Go(ArtApiPage);};
         p.Children.Add(Row(TitleOf(Titles[3]),Bar(chatTab,artTab)));
+        p.Children.Add(UsagePanel());
         p.Children.Add(chatSection);p.Children.Add(artSection);
-        chatSection.Children.Add(Row(T("OpenAI 兼容  ·  Chat Completions",12.5,Muted),new Border(),8));
         artwork=DiaryArt.ForDesktop(live.LocalOnly);
         artSection.Children.Add(Row(T("日记插画  ·  OpenAI 兼容",14,Ink,true),artState,21));
         artSection.Children.Add(Field("绘画接口地址  /  Base URL",artUrl));
@@ -72,6 +138,7 @@ internal sealed partial class Settings {
     void SelectApi(bool art){
         artSection.Visibility=art?Visibility.Visible:Visibility.Collapsed;
         chatSection.Visibility=art?Visibility.Collapsed:Visibility.Visible;
+        RefreshUsage();
         foreach(var tab in new[]{chatTab,artTab}){
             bool selected=art==(tab==artTab);
             tab.Foreground=C(selected?"#165FC6":"#4B627E");
