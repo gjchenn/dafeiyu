@@ -1,0 +1,74 @@
+#root .whale-journal{flex:1;min-height:0;overflow:auto;padding:8px 24px 38px;line-height:1.7;color:#203d5d}
+#root .whale-pages{display:grid;gap:16px;max-width:790px;margin:0 auto}
+#root .whale-pages header,#root .whale-tools,#root .whale-stamp{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#root .whale-pages header,#root .whale-stamp{justify-content:space-between}
+#root .whale-pages h1{font-size:23px;color:#173758;font-weight:650;margin:0}
+#root .whale-tools :is(button,input,select){background:white;border:1px solid #d2dfed;color:#274768;padding:6px 10px;width:auto;min-height:35px;border-radius:9px;font:14px/1.45 "Microsoft YaHei UI",sans-serif;color-scheme:light}
+#root .whale-tools button{cursor:pointer}
+#root .whale-tools button:hover{background:#e9f3ff}
+#root .whale-tools .whale-primary{background:#1869cc;color:#fff;border-color:#1869cc}
+#root .whale-tools .whale-primary:hover{background:#135ab0}
+#root .whale-paper{border:1px solid #e7dfcc;border-radius:16px;background:#fffdf7;box-shadow:0 4px 12px #526e9309;padding:24px clamp(18px,4vw,40px) 26px;min-width:0}
+#root .whale-stamp{color:#936033;font-size:13px;margin-bottom:16px;border-bottom:1px dashed #dccfb3;padding-bottom:12px}
+#root .whale-paper h2{margin:0 0 13px;font-size:22px;color:#373832;font-weight:600;overflow-wrap:anywhere}
+#root .whale-paper p,#root .whale-prose{white-space:pre-wrap;overflow-wrap:anywhere;color:#3f453e;font:17px/1.95 "Microsoft YaHei UI",sans-serif;margin:0}
+#root .whale-paper .whale-tools{margin-top:20px}
+#root .whale-sign{text-align:right;margin:10px 0 3px;color:#866744;font:20px "KaiTi",serif}
+#root .whale-pages small{color:#566d85;font-size:12px;line-height:1.6}
+#root .whale-pages .pet-limits{gap:8px}
+body.pet-journal-window{zoom:1;background:#f8fafd}
+.pet-journal-window #root{height:100%;display:flex;min-width:0;flex-direction:column}
+#root .whale-load{margin:auto;color:#566d85}
+#root .whale-journal{padding:24px clamp(16px,3.5vw,38px) 32px;scrollbar-gutter:stable}
+#root .whale-heading{display:flex;align-items:center;gap:11px}
+#root .whale-heading img{width:36px;height:36px}
+#root .whale-pages header{padding-bottom:16px;border-bottom:1px solid #dce5f0}
+#root .whale-pages header button{border-radius:10px;background:transparent}
+#root .whale-pages header button[data-diary=window]{color:#1561b9;border-color:#c6dcf8;background:#ebf4ff}
+#root .whale-pages header button:hover{background:#dcecff}
+#root .whale-tools select{max-width:100%;margin-left:auto}
+#root .whale-pages .whale-tools :disabled{opacity:.64;cursor:default}
+#root .whale-days button{background:#fff}
+#root .whale-days input,#root .whale-days select{font-variant-numeric:tabular-nums}
+#root .whale-paper{box-shadow:0 3px 9px #3d4c6107;background:linear-gradient(105deg,#fffefa 1%,#fffdf5 100%)}
+#root .whale-paper .whale-tools{border-top:1px dashed #ded2bd;padding-top:16px}
+#root .whale-paper .whale-tools small{flex:1;min-width:160px}
+#root .whale-paper .whale-prose{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;letter-spacing:.02em}
+#root .whale-pages .pet-limits{padding:17px 20px}
+#root .whale-pages .switch-row strong{font-weight:600}
+#root .whale-pages .pet-limit-hint{color:#556b82}
+#root .whale-pages{grid-template-columns:minmax(0,1fr)}
+#root .whale-art,#root .whale-mini{background:#f8fbff;border:1px solid #d2e4f4;border-radius:16px;padding:18px 20px;color:#203d5d;min-width:0}
+#root .whale-mini{font-size:15px;font-weight:600;padding:12px 17px}
+#root .whale-mini small{font-weight:400;flex:1;min-width:130px}
+#root .whale-art{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#root .whale-art .whale-stamp{color:#517193;border:0;padding:0;margin:0}
+#root .whale-art strong{color:#204366;font-size:17px}
+#root .whale-art .wa-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#root .whale-art .wa-connection{justify-content:space-between}
+#root .whale-art .wa-connection strong{font-size:14px;color:#294463;overflow-wrap:anywhere}
+#root .whale-art :is(label,.wa-scene){display:grid;gap:5px;font-size:14px;color:#2e4d6c}
+#root .whale-art :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;min-width:0;padding:9px 12px;border:1px solid #cbdbeb;border-radius:9px;background:white;color:#193753;font:14px/1.6 "Microsoft YaHei UI",sans-serif;color-scheme:light;box-sizing:border-box}
+#root .whale-art .whale-tools select{width:auto}
+#root .whale-art :is(input,textarea,select):focus{outline:2px solid #3a89dd;outline-offset:1px}
+#root .whale-art textarea{resize:vertical;min-height:108px}
+#root .whale-art .wa-check{display:flex;gap:9px;align-items:center;cursor:pointer}
+#root .wa-check input[type=checkbox]{appearance:auto;position:static;opacity:1;width:17px;height:17px;flex:none;accent-color:#1869cc;margin:0}
+#root .whale-art [role=alert]{color:#943e22;background:#ffefe6;border-radius:8px;padding:8px 12px;overflow-wrap:anywhere}
+#root .whale-art small,#root .whale-mini small{color:#4e6780;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+#root .whale-illustrated{container-type:inline-size}
+#root .whale-spread{display:flow-root}
+#root .whale-art.whale-inline{background:none;padding:0;border:none;border-radius:0}
+#root .whale-paper .wa-scene .whale-tools{margin-top:4px;border:none;padding-top:4px}
+#root .whale-paper .whale-photo{display:block;float:right;position:relative;width:42%;max-width:310px;margin:6px 4px 14px 24px;padding:8px;background:#fff;border:1px solid #eae1ce;border-radius:5px;box-shadow:0 4px 16px #714c2621;transform:rotate(1.5deg);cursor:zoom-in;transition:transform .2s}
+#root .whale-photo:before{content:"";position:absolute;top:-8px;left:34%;width:32%;height:18px;background:#e6c99199;transform:rotate(-5deg)}
+#root .whale-paper .whale-photo:hover,#root .whale-paper .whale-photo:focus-visible{transform:rotate(0)}
+#root .whale-painting{display:block;width:100%;height:auto;max-height:48vh;object-fit:contain;border-radius:2px}
+#root .whale-viewer{border:none;max-width:94vw;padding:8px;background:#fffdfa;border-radius:11px;box-shadow:0 14px 54px #0b233642;cursor:zoom-out}
+#root .whale-viewer::backdrop{background:#122035bf}
+#root .whale-viewer img{display:block;max-width:88vw;max-height:80vh;object-fit:contain}
+#root .whale-viewer button{display:block;margin:10px auto 2px;background:none;border:0;color:#49647c;font:14px "Microsoft YaHei UI",sans-serif;cursor:pointer}
+@container(max-width:500px){#root .whale-paper .whale-photo{float:none;width:90%;margin:20px auto}}
+@media(max-width:560px){#root .whale-art .wa-fields{grid-template-columns:minmax(0,1fr)}#root .whale-art{padding:14px}}
+@media(max-width:560px){#root .whale-journal{padding:16px 12px 22px}#root .whale-heading img{width:28px;height:28px}#root .whale-pages h1{font-size:19px}#root .whale-tools{gap:6px}#root .whale-tools :is(button,select,input){font-size:13px;padding:5px 8px}#root .whale-paper{padding:19px 18px}#root .whale-paper .whale-prose{font-size:16px}}
+

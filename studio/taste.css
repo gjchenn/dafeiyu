@@ -1,0 +1,10 @@
+.pet-taste-note{font-size:13px;line-height:1.65;color:#4c6685;margin:4px 0 12px}
+.pet-taste-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 16px}
+.pet-taste-tabs button,.pet-taste-more{cursor:pointer;background:#fff;color:#3f5777;border:1px solid #d5e1ee;border-radius:9px;padding:7px 12px;font:inherit;font-size:13px}
+.pet-taste-tabs button span{margin-left:7px;font-weight:600;font-variant-numeric:tabular-nums}
+.pet-taste-tabs button[aria-pressed=true]{color:white;background:#1d69cf;border-color:#1d69cf}
+.pet-taste button:focus-visible{outline:2px solid #1d69cf;outline-offset:3px}
+.pet-taste .interest-details[data-taste=dislike] summary>span:first-of-type{color:#9d4328;background:#ffefe7}
+.pet-taste .interest-details[data-taste=like] summary>span:first-of-type{color:#12685d;background:#e2f6ef}
+.pet-taste .interest-details summary>span:first-of-type{border-radius:7px;padding:3px 7px}
+.pet-taste-more{display:block;margin:16px auto}
