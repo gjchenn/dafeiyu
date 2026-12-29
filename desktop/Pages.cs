@@ -228,10 +228,9 @@ internal sealed partial class Settings {
             }
             draft.Active=i;Reload();Tell("保存后切换到「"+draft.Selected.Name+"」。");
         };
-        p.Children.Add(Field("当前配置",Row(profiles,Bar(add,remove))));
-        p.Children.Add(Field("配置名称",profileName));
+        p.Children.Add(Split(Field("当前配置",Row(profiles,Bar(add,remove))),Field("配置名称",profileName),.63));
         p.Children.Add(Field("接口地址  /  Base URL",url));
-        var help=T("支持以 /v1 或 /chat/completions 结尾的地址。仅本机服务可用 HTTP。",12,Muted);help.Margin=M(0,6);p.Children.Add(help);
+        var help=T("支持 OpenAI 兼容地址，可填 /v1 或 /chat/completions。仅本机服务可用 HTTP。",12,Muted);help.TextWrapping=TextWrapping.Wrap;help.Margin=M(0,6);p.Children.Add(help);
         list.Margin=M(9,0,0,0);list.Click+=delegate{CheckConnection(true);};
         p.Children.Add(Field("模型 ID",Row(model,list)));
         anonymous.Margin=M(13,0,0,0);anonymous.VerticalAlignment=VerticalAlignment.Center;
@@ -240,7 +239,7 @@ internal sealed partial class Settings {
         password.PasswordChanged+=delegate{if(!loading)KeyStatus();};
         p.Children.Add(Field("API 密钥",Row(password,anonymous)));keyHint.Margin=M(0,6);p.Children.Add(keyHint);
         test.Click+=delegate{CheckConnection(false);};
-        p.Children.Add(Row(T("测试会向当前地址发送一条简短请求。",12.5,Muted),test,16));
+        p.Children.Add(Row(T("测试会向当前地址发送一条简短请求。",12.5,Muted),test,10));
         Reload();
     }
 }

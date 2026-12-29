@@ -38,7 +38,12 @@ $index=for($i=0; $i -lt $files.Count; $i++){
 [IO.File]::WriteAllLines((Join-Path $PSScriptRoot 'bundle.tsv'),[string[]]$index,[Text.UTF8Encoding]::new($false))
 $base+='/resource:bundle.tsv,bundle.index'
 $common+='/platform:x64'
-if($args -contains '--art-test'){
+if($args -contains '--usage-test'){
+    & $csc @common /target:exe /out:UsageChecks.exe /main:WhaleCompanion.UsageChecks /define:CHECKS,STUDIO_TEST,USAGE_CHECKS @base @ui App.cs UsageChecks.cs
+    if($LASTEXITCODE){throw 'Usage checks build failed'}
+    & python .\test_usage.py
+    if($LASTEXITCODE){throw 'Usage checks failed'}
+}elseif($args -contains '--art-test'){
     & $csc @common /target:exe /define:STUDIO_TEST /out:ArtTestHost.exe /main:WhaleCompanion.ArtTestHost @base @ui App.cs ..\studio\ArtTestHost.cs
     if($LASTEXITCODE -ne 0){throw 'Art test build failed'}
 }elseif($args -contains '--test'){

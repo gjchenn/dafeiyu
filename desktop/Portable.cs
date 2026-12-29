@@ -5,8 +5,8 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Reflection;
 
-[assembly: AssemblyVersion("1.8.2.10")]
-[assembly: AssemblyFileVersion("1.8.2.10")]
+[assembly: AssemblyVersion("1.8.2.12")]
+[assembly: AssemblyFileVersion("1.8.2.12")]
 [assembly: AssemblyDescription("大肥鱼 · 单角色独立版")]
 namespace WhaleCompanion {
 // Only resources listed in the embedded manifest belong to this cache.

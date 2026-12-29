@@ -70,7 +70,9 @@ internal static class Gateway {
                     if(code>=300&&code<400)throw new Failure("接口返回重定向，请填最终地址。");
                     if(code==429)throw new Failure("请求过于频繁或额度不足 (429)");
                     if(!res.IsSuccessStatusCode)throw new Failure("请求失败 ("+code+")，请核对地址和模型。");
-                    return await res.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    string result=await res.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    if(body!=null)TokenUsage.ChatResponse(result);
+                    return result;
                 }
             }
         }catch(Failure){throw;}catch(OperationCanceledException){token.ThrowIfCancellationRequested();throw new Failure("连接超时，请稍后重试。");}
