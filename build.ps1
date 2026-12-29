@@ -9,9 +9,9 @@ $ErrorActionPreference='Stop'
 if(-not [Environment]::Is64BitProcess -or !$IsWindows){throw 'Use PowerShell 7 x64 on Windows.'}
 $src=$PSScriptRoot
 $assets=[IO.Path]::GetFullPath($AssetsDirectory)
-$baseUrl='https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.10/'
+$baseUrl='https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.12/'
 $expected=@{
-    'Dafeiyu.exe'='84E4C00F8415553F56BACA4090286CE20030A02E159348ABF46C9A24B6D6A86A'
+    'Dafeiyu.exe'='6265BA158670DFD8DA032D6B2DCF13415BF43C3879FDE87BC612346A014497B9'
     'Dafeiyu-Room.exe'='7391B682BDD7814777CF39EBFE42CAC8E4DD0544094DD42D7C5371C8EFA38ACB'
 }
 function Assert-DafeiyuDigest($path,$digest) {
@@ -83,6 +83,7 @@ try{
     if($Test){
         & "$tree\desktop\build.ps1" --test
         & "$tree\desktop\build.ps1" --art-test
+        & "$tree\desktop\build.ps1" --usage-test
         Set-Location -LiteralPath "$tree\studio"
         [IO.Compression.ZipFile]::ExtractToDirectory("$tree\studio\studio.zip","$tree\studio\edge-check\release")
         foreach($caseFile in 'art.test.mjs','routine.test.mjs','taste.test.mjs','model-pace.test.mjs','video-idea.test.mjs'){

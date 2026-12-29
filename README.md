@@ -2,17 +2,19 @@
 
 一只住在 Windows 桌角的小蓝鲸。拖动时会迈步，闲下来会说两句，晚上还能把一天里印象最深的小事写成日记。
 
-**[下载大肥鱼 · Windows x64 · 130.4 MiB](https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.10/Dafeiyu.exe)**　｜　[下载我的小屋 · 可选](https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.10/Dafeiyu-Room.exe)　｜　[版本说明与校验文件](https://github.com/gjchenn/dafeiyu/releases/tag/v1.8.2.10)
+**[下载大肥鱼 · Windows x64 · 130.4 MiB](https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.12/Dafeiyu.exe)**　｜　[下载我的小屋 · 可选](https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.12/Dafeiyu-Room.exe)　｜　[版本说明与校验文件](https://github.com/gjchenn/dafeiyu/releases/tag/v1.8.2.12)
+
+**v1.8.2.12 更新** · 新增 Token 使用量提示。
 
 ## 先选下载文件
 
-本页对应 **v1.8.2.10 大肥鱼单角色版**。日常使用只需第一个文件。把小屋拆成可选下载后，主程序比上一版双角色整包小约 79%。
+本页对应 **v1.8.2.12 大肥鱼单角色版**。日常使用只需第一个文件。把小屋拆成可选下载后，主程序比v1.8.2.2 双角色整包小约 79%。
 
 | 文件 | 大小 | 用途 |
 | --- | ---: | --- |
-| [Dafeiyu.exe](https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.10/Dafeiyu.exe) | 130.4 MiB | 桌宠、115 个动作、聊天、天气、日记、绘画、抖音助手 |
-| [Dafeiyu-Room.exe](https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.10/Dafeiyu-Room.exe) | 182.9 MiB | 小屋预览、动态壁纸、动作联动和挂画 |
-| [SHA256SUMS.txt](https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.10/SHA256SUMS.txt) | < 1 KiB | 核对这两个 EXE 的完整性 |
+| [Dafeiyu.exe](https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.12/Dafeiyu.exe) | 130.4 MiB | 桌宠、115 个动作、聊天、天气、日记、绘画、抖音助手 |
+| [Dafeiyu-Room.exe](https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.12/Dafeiyu-Room.exe) | 182.9 MiB | 小屋预览、动态壁纸、动作联动和挂画 |
+| [SHA256SUMS.txt](https://github.com/gjchenn/dafeiyu/releases/download/v1.8.2.12/SHA256SUMS.txt) | < 1 KiB | 核对这两个 EXE 的完整性 |
 
 如果直链打不开，进 [Releases](https://github.com/gjchenn/dafeiyu/releases)，展开 **Assets**，点文件名。绿色 **Code → Download ZIP** 和 **Source code** 是开发用源码，编译见 [BUILD.md](BUILD.md)。
 
@@ -51,6 +53,8 @@
 ## 接入聊天和绘画
 
 ![控制台的聊天 API 和绘画 API 分页](guide-api.png)
+
+在「聊天 API」和「绘画 API」分页分别查看今日和累计用量。图中为本机模拟数据，`—` 表示接口未提供用量，`*` 表示仅统计已返回的部分。
 
 右键 →「API 连接」。两套接口各自保存，**绘画密钥不会从聊天接口自动复制**。图像生成和文字聊天可能单独计费。只使用自己信任的服务，不要把密钥放进地址、聊天框或公开截图。
 
